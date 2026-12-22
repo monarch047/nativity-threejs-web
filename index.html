@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="hmr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="robots" content="noindex, nofollow, noarchive" />
+<meta name="theme-color" content="#05060b" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta property="og:title" content="Lal Piengna · nativity.js" />
+<meta property="og:description" content="Nazareth-a vântirko inlârna aṭanga Bethlehem-a Lal piengna le hnuoia inremna chen, minute 5 sung 3D chanchin." />
+<title>Lal Piengna · nativity.js</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600;1,700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+
+<div class="app-layout" id="appLayout">
+  <div class="reel-shell" id="reelShell">
+    <div class="design-frame" id="designFrame">
+      <div class="stage-wrap" id="stageWrap">
+        <canvas id="stage" width="720" height="776"></canvas>
+        <div class="scanlines"></div>
+        <div class="stage-vignette"></div>
+        <div class="bracket tl"></div><div class="bracket tr"></div>
+        <div class="bracket bl"></div><div class="bracket br"></div>
+
+        <div class="hud hud-left">
+          <div><strong>NATIVITY.js</strong></div>
+          <div id="hudSub">python + three.js · bung 7 · 5:00</div>
+          <div>ârasi <strong>2,200</strong> · vântirko <strong>4,500</strong></div>
+        </div>
+        <div class="hud hud-right">
+          <div id="hudTime">00:00</div>
+          <div><span class="hud-dot"></span><span id="hudPhase">BUNG I ▸ puongna</span></div>
+          <div id="hudPct">chanchin <strong>0%</strong></div>
+        </div>
+
+        <div class="stage-caption" id="stageCaption">Mari, ṭi naw rawh; Lal ding naupa nei i tih.</div>
+
+        <div class="finale-wrap" id="finaleWrap">
+          <div class="finale-title">Hnuoiah Inremna</div>
+          <div class="finale-sub">Lal Piengna</div>
+        </div>
+
+        <button class="sound-hint hidden" id="soundHint" type="button">
+          <span>♪</span><span>Ri ngai dingin hmet rawh</span>
+        </button>
+
+        <div class="timeline" id="timeline">
+          <div class="timeline-labels" id="timelineLabels">
+            <span data-t="0">VÂNTIRKO</span>
+            <span data-t="42">INZIN</span>
+            <span data-t="86">MI VAR</span>
+            <span data-t="130">BÂWNG-IN</span>
+            <span data-t="172">PIENGNA</span>
+            <span data-t="218">ROPUINA</span>
+            <span data-t="260">INREMNA</span>
+          </div>
+          <div class="timeline-track">
+            <div class="timeline-fill" id="timelineFill"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pov-block">
+        <p id="povLine">Nazareth-a thu berûk aṭanga Bethlehem chunga ârasi var chen.</p>
+      </div>
+
+      <div class="code-card">
+        <div class="code-header">
+          <div class="mac-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div>
+          <div class="code-filename" id="codeFile">nativity.js · three.js webgl</div>
+        </div>
+        <div class="code-body" id="codeBody"></div>
+        <div class="code-footer">
+          <div><span class="status-live">hring</span><span id="codeStatus">webgl · bung I · 0%</span></div>
+          <span>Rimawi Inthieng · Ri Inkhâwk</span>
+        </div>
+      </div>
+
+      <div class="reel-footer">
+        <strong>Lal Piengna</strong><span>·</span><span>Python · Nano Banana · Three.js</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="controls-bar" id="controlsBar">
+    <button class="ctrl-btn active" id="btnPlay" type="button">Châwl</button>
+    <button class="ctrl-btn" id="btnReplay" type="button">Inṭan Nâwk</button>
+    <button class="ctrl-btn" id="btnNext" type="button">Bung Dawttu ▸</button>
+    <button class="ctrl-btn" id="btnAngle" type="button" title="Enna inher (C)">🎥 Lien</button>
+    <button class="ctrl-btn" id="btnFX" type="button" title="Hmel thlak (X)">✦ Chawkpawl</button>
+    <button class="ctrl-btn active" id="btnAudio" type="button">♪ Ri A Um</button>
+    <button class="ctrl-btn" id="btnFullscreen" type="button" title="Zâp kim (F)">⛶ Zâp Kim</button>
+    <span class="ctrl-hint">Inher dingin hnûk rawh · Hnai/hla dingin inher rawh · C enna · X hmel · F zâp kim</span>
+  </div>
+</div>
+
+<div class="mobile-fab" id="mobileFab">
+  <button class="fab-btn active" id="fabAudio" type="button" aria-label="Rimawi on/off">🔊</button>
+  <button class="fab-btn" id="fabFullscreen" type="button" aria-label="Zâp kim">⛶</button>
+  <button class="fab-btn" id="fabAngle" type="button" aria-label="Enna inher">🎥</button>
+  <button class="fab-btn" id="fabFX" type="button" aria-label="Hmel thlak">✦</button>
+  <button class="fab-btn" id="fabMenu" type="button" aria-label="Hmetna hawng">⋯</button>
+</div>
+
+<audio id="bgAudio" src="./assets/nativity-score.mp3" autoplay loop preload="auto" playsinline></audio>
+
+<script src="./assets/art-data.js"></script>
+<script src="./assets/cinema-data.js"></script>
+<script src="./app.bundle.js"></script>
+</body>
+</html>
