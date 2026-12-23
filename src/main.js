@@ -23,7 +23,7 @@ const ANGLE_PRESETS = [
 const FX_MODES = [
   { id: 'hybrid', label: '✦ Chawkpawl', short: 'Chawkpawl' },
   { id: 'stipple', label: '✦ Chiterek', short: 'Chiterek' },
-  { id: 'qalam', label: '✦ Qalam', short: 'Qalam' },
+  { id: 'qalam', label: '✦ Lekhatui', short: 'Lekhatui' },
   { id: 'edges', label: '✦ Sîr-rîn', short: 'Sîr-rîn' },
 ];
 
@@ -36,12 +36,12 @@ const CHAPTERS = [
     start: 0,
     end: 42,
     caption: 'Mari, ṭi naw rawh; Lal ding naupa nei i tih.',
-    pov: 'Nazareth-a thu berûk aṭanga Bethlehem chunga ârasi var chen.',
+    pov: 'Nazareth-a thurûka inthawka Bethlehem chunga ârasi var chen.',
     skyTop: '#030512',
     skyMid: '#0b1433',
     skyBot: '#1d1624',
     code: [
-      ['cm', '// Bung I · Puongna · VÂI -> INHER -> SÎR -> REM'],
+      ['cm', '// Bung I · Puongna · DAR -> INHER -> SÎR -> REM'],
       ['kw', 'const ', 'var', 'NOISE', 'op', ' = ', 'fn', 'sobelStipple', 'op', '(', 'num', '13500', 'op', ', ', 'str', '"gold"', 'op', ');'],
       ['kw', 'const ', 'var', 'SWIRL', 'op', ' = ', 'var', 'spin', 'op', ' * (', 'num', '0.6', 'op', ' + ', 'num', '185', 'op', ' / (', 'var', 'vr', 'op', ' + ', 'num', '55', 'op', '));'],
       ['kw', 'const ', 'var', 'EDGES', 'op', ' = ', 'fn', 'constellationLinks', 'op', '(', 'num', '180', 'op', ', ', 'str', '"#ffe8b0"', 'op', ');'],
@@ -59,7 +59,7 @@ const CHAPTERS = [
     start: 42,
     end: 86,
     caption: 'Thlapa hlui hnuoia lampui inngaitlâwm.',
-    pov: 'Tangkaruo thlapa le khâwnvar pakhat vâr hnuoia Judai tlânghai chunga inzin.',
+    pov: 'Tangkaruo thlapa le khâwnvar pakhat var hnuoia Judai tlânghai chungah inzin.',
     skyTop: '#040614',
     skyMid: '#121830',
     skyBot: '#3a2218',
@@ -82,7 +82,7 @@ const CHAPTERS = [
     start: 86,
     end: 130,
     caption: 'Saktiengah a ârasi chu kan hmu a nih.',
-    pov: 'Thlalêr zânthimah sinsiena vâr êm êm zui lallukhum pathum.',
+    pov: 'Thlalêr zânthimah sinsiena var êm êm zui lallukhum pathum.',
     skyTop: '#020512',
     skyMid: '#0a1638',
     skyBot: '#1c1828',
@@ -105,7 +105,7 @@ const CHAPTERS = [
     start: 130,
     end: 172,
     caption: 'Khuolbûkah hmun a um nawh — bâwng-in le bupâwl chau a nih.',
-    pov: 'Vûr le thing zai hnuoia pâr huon bâwng-in lum le re ṭawk ṭawk.',
+    pov: 'Vûr le thingphêk hnuoia pâr huon bâwng-in lum le re tlawk tlawk.',
     skyTop: '#050712',
     skyMid: '#0f1628',
     skyBot: '#291a10',
@@ -128,7 +128,7 @@ const CHAPTERS = [
     start: 172,
     end: 218,
     caption: 'Ei ta dingin naupa a hung pieng ta a.',
-    pov: 'Ranthlêng kâwlah rângkachak-pâr vâr nêm a hung vul suok.',
+    pov: 'Ranthlêng kâwlah rângkachak-pâr var nêm a hung vul suok.',
     skyTop: '#090512',
     skyMid: '#241428',
     skyBot: '#382018',
@@ -151,7 +151,7 @@ const CHAPTERS = [
     start: 218,
     end: 260,
     caption: 'Chungnungtakah Pathien ropui raw se.',
-    pov: 'Berâmpu vengtuhai chungah hring-pâr le rângkachak vâr an zai.',
+    pov: 'Berâmpuhai chungah hring-pâr le rângkachak var an zai.',
     skyTop: '#020810',
     skyMid: '#072226',
     skyBot: '#12261e',
@@ -174,7 +174,7 @@ const CHAPTERS = [
     start: 260,
     end: 300,
     caption: 'Hnuoiah inremna, mi tin kuoma ditsakna um raw se.',
-    pov: 'Ârasi pakhat re tak le vâr hlun hnuoiah ârasi vâi an tlum ṭawk ṭawk.',
+    pov: 'Ârasi pakhat re tak le var hlun hnuoiah ârasi pilvut damte’n an tlum.',
     skyTop: '#03040c',
     skyMid: '#0a0f22',
     skyBot: '#1f1812',
@@ -2323,6 +2323,7 @@ function createPeace(glowTex, starTex) {
 const el = {
   reelShell: document.getElementById('reelShell'),
   designFrame: document.getElementById('designFrame'),
+  stageWrap: document.getElementById('stageWrap'),
   stage: document.getElementById('stage'),
   hudTime: document.getElementById('hudTime'),
   hudPhase: document.getElementById('hudPhase'),
@@ -2367,39 +2368,26 @@ function fitFrame() {
     }
     return;
   }
-  const vw = window.innerWidth;
-  const vh = window.innerHeight;
+  el.reelShell.style.width = '';
+  el.reelShell.style.height = '';
+  el.designFrame.style.transform = '';
   const isFs = isFullscreenActive();
-  if (isFs) {
-    el.reelShell.style.width = '';
-    el.reelShell.style.height = '';
-    el.designFrame.style.transform = '';
-    if (typeof renderer !== 'undefined' && typeof camera !== 'undefined') {
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-      renderer.setSize(vw, vh, false);
-      camera.aspect = vw / Math.max(1, vh);
-      camera.updateProjectionMatrix();
-    }
-    return;
-  }
+  const rect = !isFs && el.stageWrap ? el.stageWrap.getBoundingClientRect() : null;
+  const sw = Math.max(1, Math.round(isFs ? window.innerWidth : (rect && rect.width) || window.innerWidth));
+  const sh = Math.max(1, Math.round(isFs ? window.innerHeight : (rect && rect.height) || window.innerHeight));
   if (typeof renderer !== 'undefined' && typeof camera !== 'undefined') {
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-    renderer.setSize(CANVAS_W, CANVAS_H, false);
-    camera.aspect = CANVAS_W / CANVAS_H;
+    renderer.setSize(sw, sh, false);
+    camera.aspect = sw / sh;
     camera.updateProjectionMatrix();
   }
-  const isMobile = vw <= 520;
-  const availH = isMobile ? vh : vh - 68;
-  const availW = isMobile ? vw : vw - 24;
-  const scale = Math.min(availW / 720, availH / 1280);
-  const w = Math.round(720 * scale);
-  const h = Math.round(1280 * scale);
-  el.reelShell.style.width = `${w}px`;
-  el.reelShell.style.height = `${h}px`;
-  el.designFrame.style.transform = `scale(${scale})`;
 }
 
 window.addEventListener('resize', fitFrame);
+window.addEventListener('orientationchange', () => setTimeout(fitFrame, 120));
+if (typeof ResizeObserver !== 'undefined' && el.stageWrap && !isRenderMode) {
+  new ResizeObserver(() => fitFrame()).observe(el.stageWrap);
+}
 fitFrame();
 
 function renderCodeCard(chIdx, activeLine) {
@@ -2531,11 +2519,26 @@ try {
   audio = null;
 }
 
+const isTouchMobile =
+  typeof window !== 'undefined' &&
+  (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '') ||
+    (navigator.maxTouchPoints > 1 && /Macintosh/i.test(navigator.userAgent || '')));
+
 if (bgAudio) {
+  bgAudio.loop = true;
   bgAudio.volume = 0.85;
   bgAudio.addEventListener('error', () => {
     useFallbackSynth = true;
     updateAudioButtons();
+  });
+  bgAudio.addEventListener('ended', () => {
+    if (playing && soundEnabled && !useFallbackSynth) {
+      try { bgAudio.currentTime = 0; } catch (_) {}
+      bgAudio.play().then(() => updateAudioButtons()).catch(() => updateAudioButtons());
+    }
+  });
+  ['play', 'playing', 'pause', 'ended', 'waiting', 'canplay'].forEach((evt) => {
+    bgAudio.addEventListener(evt, () => updateAudioButtons());
   });
 }
 
@@ -2547,6 +2550,7 @@ let lastCodeKey = '';
 
 function isAudioPlaying() {
   if (!useFallbackSynth && bgAudio) {
+    if (audioCtx && audioCtx.state !== 'running') return false;
     return !bgAudio.paused && !bgAudio.muted;
   }
   return !!(audio && audio.isRunning && audio.isRunning());
@@ -2554,30 +2558,44 @@ function isAudioPlaying() {
 
 function updateAudioButtons() {
   const on = soundEnabled;
-  el.btnAudio.textContent = on ? '♪ Ri A Um' : '♪ Ri Tâwp';
+  const audible = on && isAudioPlaying();
+  el.btnAudio.textContent = audible ? '♪ Ri A Um' : on ? '♪ Ri Hawng' : '♪ Ri Tâwp';
   el.btnAudio.classList.toggle('active', on);
-  el.fabAudio.textContent = on ? '🔊' : '🔇';
+  el.fabAudio.textContent = audible ? '🔊' : on ? '🔈' : '🔇';
   el.fabAudio.classList.toggle('active', on);
-  el.soundHint.classList.toggle('hidden', !on || isAudioPlaying() || isRenderMode);
+  el.soundHint.classList.toggle('hidden', !on || audible || isRenderMode);
 }
 
-function seekAudio(t) {
-  if (!useFallbackSynth && bgAudio && Number.isFinite(bgAudio.duration) && bgAudio.duration > 0) {
-    try {
-      bgAudio.currentTime = clamp(t, 0, bgAudio.duration - 0.1);
-    } catch (_) {}
+function restartAudio() {
+  if (!useFallbackSynth && bgAudio) {
+    try { bgAudio.currentTime = 0; } catch (_) {}
+  } else if (audio && audio.reset) {
+    try { audio.reset(); } catch (_) {}
   }
 }
 
-function tryUnlockAudio() {
+function tryUnlockAudio(fromUserGesture = false) {
   if (!soundEnabled || isRenderMode) return;
   if (!useFallbackSynth && bgAudio) {
     bgAudio.muted = false;
-    attachAudioAnalyser();
+    // Never hijack <audio> into a suspended Web Audio context before a gesture or on mobile
+    if (audioCtx && audioCtx.state === 'suspended') {
+      audioCtx.resume().then(() => updateAudioButtons()).catch(() => updateAudioButtons());
+    } else if (fromUserGesture && !isTouchMobile) {
+      attachAudioAnalyser();
+    }
+    if (bgAudio.readyState === 0) {
+      try { bgAudio.load(); } catch (_) {}
+    }
     if (playing) {
       const p = bgAudio.play();
       if (p && typeof p.then === 'function') {
-        p.then(() => updateAudioButtons()).catch(() => updateAudioButtons());
+        p.then(() => {
+          if (fromUserGesture && !isTouchMobile && audioCtx && audioCtx.state === 'suspended') {
+            audioCtx.resume().catch(() => {});
+          }
+          updateAudioButtons();
+        }).catch(() => updateAudioButtons());
       }
     }
     updateAudioButtons();
@@ -2591,25 +2609,51 @@ function tryUnlockAudio() {
   } catch (_) {}
 }
 
-['pointerdown', 'keydown', 'touchstart'].forEach((evt) => {
-  window.addEventListener(evt, tryUnlockAudio, { passive: true });
-});
-
-// Attempt seamless immediate autoplay just like sorry-letter-portrait
-if (!isRenderMode) {
-  setTimeout(tryUnlockAudio, 80);
+function onFirstGestureUnlock() {
+  tryUnlockAudio(true);
 }
 
-el.soundHint.addEventListener('click', () => {
-  soundEnabled = true;
-  tryUnlockAudio();
+['pointerup', 'touchend', 'click', 'keydown'].forEach((evt) => {
+  window.addEventListener(evt, onFirstGestureUnlock, { passive: true });
 });
 
-function toggleSound() {
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && soundEnabled && playing && !isRenderMode) {
+    if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+    if (!useFallbackSynth && bgAudio && bgAudio.paused) {
+      bgAudio.play().then(() => updateAudioButtons()).catch(() => updateAudioButtons());
+    }
+  }
+});
+
+// Attempt immediate autoplay (safe: never creates AudioContext before user gesture)
+if (!isRenderMode) {
+  setTimeout(() => tryUnlockAudio(false), 120);
+}
+
+el.soundHint.addEventListener('click', (e) => {
+  e.stopPropagation();
+  soundEnabled = true;
+  if (!playing) {
+    playing = true;
+    el.btnPlay.textContent = 'Châwl';
+    el.btnPlay.classList.add('active');
+    lastPerf = performance.now();
+  }
+  tryUnlockAudio(true);
+});
+
+function toggleSound(e) {
+  if (e && e.stopPropagation) e.stopPropagation();
+  // On mobile, if sound is enabled but blocked by autoplay policy, tapping audio unlocks & plays instead of muting!
+  if (soundEnabled && playing && !isAudioPlaying()) {
+    tryUnlockAudio(true);
+    return;
+  }
   soundEnabled = !soundEnabled;
   if (!useFallbackSynth && bgAudio) {
     bgAudio.muted = !soundEnabled;
-    if (soundEnabled && playing) tryUnlockAudio();
+    if (soundEnabled && playing) tryUnlockAudio(true);
     else if (!soundEnabled) bgAudio.pause();
   } else if (audio) {
     try {
@@ -2632,13 +2676,13 @@ function updateFullscreenButtons() {
   const fs = isFullscreenActive();
   document.body.classList.toggle('is-fullscreen', fs);
   if (el.btnFullscreen) {
-    el.btnFullscreen.textContent = fs ? '✕ Suok' : '⛶ Zâp Kim';
+    el.btnFullscreen.textContent = fs ? '✕ Suok' : '⛶ Phar Kim';
     el.btnFullscreen.classList.toggle('active', fs);
   }
   if (el.fabFullscreen) {
     el.fabFullscreen.textContent = fs ? '✕' : '⛶';
     el.fabFullscreen.classList.toggle('active', fs);
-    el.fabFullscreen.setAttribute('aria-label', fs ? 'Zâp kim suok' : 'Zâp kim lût');
+    el.fabFullscreen.setAttribute('aria-label', fs ? 'Phar kim suok' : 'Phar kim lût');
   }
   fitFrame();
 }
@@ -2665,19 +2709,24 @@ if (el.fabFullscreen) el.fabFullscreen.addEventListener('click', toggleFullscree
 /* =========================================================================
  * Interactive Camera Angle Presets, Orbit Drag, Wheel Zoom & Pointer Glow
  * ========================================================================= */
+let audioCtx = null;
 let audioAnalyser = null;
 let audioFreqBuf = null;
 let audioReactiveLevel = 0;
 
 function attachAudioAnalyser() {
-  if (audioAnalyser || !bgAudio || isRenderMode) return;
+  if (audioAnalyser || !bgAudio || isRenderMode || isTouchMobile) return;
   try {
     const isFile = typeof location !== 'undefined' && location.protocol === 'file:';
     if (isFile) return; // Avoid MediaElementSource silence on file:// origin
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return;
-    const ctx = new AC();
-    if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+    const ctx = audioCtx || new AC();
+    audioCtx = ctx;
+    if (ctx.state === 'suspended') {
+      ctx.resume().catch(() => {});
+      return; // Only connect MediaElementSource once AudioContext is actually running
+    }
     const src = ctx.createMediaElementSource(bgAudio);
     const analyser = ctx.createAnalyser();
     analyser.fftSize = 128;
@@ -2827,6 +2876,30 @@ if (el.stage) {
   el.stage.addEventListener('dblclick', () => {
     resetUserCamera();
   });
+
+  // Two-finger pinch-to-zoom for mobile & tablets
+  let lastPinchDist = 0;
+  el.stage.addEventListener('touchstart', (e) => {
+    if (e.touches && e.touches.length === 2) {
+      const dx = e.touches[0].clientX - e.touches[1].clientX;
+      const dy = e.touches[0].clientY - e.touches[1].clientY;
+      lastPinchDist = Math.hypot(dx, dy);
+    }
+  }, { passive: true });
+  el.stage.addEventListener('touchmove', (e) => {
+    if (e.touches && e.touches.length === 2 && lastPinchDist > 0) {
+      const dx = e.touches[0].clientX - e.touches[1].clientX;
+      const dy = e.touches[0].clientY - e.touches[1].clientY;
+      const d = Math.hypot(dx, dy);
+      const delta = lastPinchDist - d;
+      lastPinchDist = d;
+      lastInteractMs = performance.now();
+      targetZoom = clamp(targetZoom + delta * 0.012, -1.6, 1.8);
+    }
+  }, { passive: true });
+  el.stage.addEventListener('touchend', (e) => {
+    if (!e.touches || e.touches.length < 2) lastPinchDist = 0;
+  }, { passive: true });
 }
 
 window.addEventListener('keydown', (e) => {
@@ -2847,13 +2920,12 @@ el.btnPlay.addEventListener('click', () => {
   lastPerf = performance.now();
   if (!useFallbackSynth && bgAudio) {
     if (playing && soundEnabled) {
-      seekAudio(currentTime);
-      tryUnlockAudio();
+      tryUnlockAudio(true);
     } else {
       bgAudio.pause();
     }
   } else {
-    tryUnlockAudio();
+    tryUnlockAudio(true);
   }
   updateAudioButtons();
 });
@@ -2863,9 +2935,9 @@ el.btnReplay.addEventListener('click', () => {
   playing = true;
   el.btnPlay.textContent = 'Châwl';
   el.btnPlay.classList.add('active');
-  seekAudio(0);
-  if (useFallbackSynth && audio && audio.reset) audio.reset();
-  tryUnlockAudio();
+  lastPerf = performance.now();
+  restartAudio();
+  tryUnlockAudio(true);
   renderAt(0);
 });
 
@@ -2873,8 +2945,9 @@ el.btnNext.addEventListener('click', () => {
   const idx = activeChapterIndex(currentTime);
   const next = (idx + 1) % CHAPTERS.length;
   currentTime = CHAPTERS[next].start;
-  seekAudio(currentTime);
-  tryUnlockAudio();
+  // Keep background music looping continuously on chapter skip
+  if (next === 0) restartAudio();
+  tryUnlockAudio(true);
   renderAt(currentTime);
 });
 
@@ -2883,8 +2956,8 @@ el.timelineLabels.forEach((span) => {
     e.stopPropagation();
     const t = Number(span.dataset.t || 0);
     currentTime = clamp(t, 0, DURATION - 0.1);
-    seekAudio(currentTime);
-    tryUnlockAudio();
+    // Keep background music looping continuously on timeline jump
+    tryUnlockAudio(true);
     renderAt(currentTime);
   });
 });
@@ -2893,8 +2966,8 @@ el.timeline.addEventListener('click', (e) => {
   const rect = el.timeline.getBoundingClientRect();
   const frac = clamp((e.clientX - rect.left) / Math.max(1, rect.width), 0, 1);
   currentTime = frac * DURATION;
-  seekAudio(currentTime);
-  tryUnlockAudio();
+  // Keep background music looping continuously on timeline scrub
+  tryUnlockAudio(true);
   renderAt(currentTime);
 });
 
@@ -2970,16 +3043,15 @@ function renderAt(t) {
   const audioLevel = sampleAudioLevel(wt);
   pointerActive = Math.max(0, pointerActive - (isDragging ? 0 : 0.025));
 
-  // Fullscreen widescreen cover-scaling compensation (zero black bars or stretch!)
-  const isFs = isFullscreenActive();
-  const stageAspect = isFs ? window.innerWidth / Math.max(1, window.innerHeight) : CANVAS_W / CANVAS_H;
+  // Widescreen cover-scaling compensation for ALL aspect ratios (tablet, desktop, ultrawide, fullscreen!)
+  const stageAspect = camera.aspect || (CANVAS_W / CANVAS_H);
   const plateBaseAspect = 9.6 / 10.35;
   const coverScale = stageAspect > plateBaseAspect ? (stageAspect / plateBaseAspect) : 1.0;
 
   const parX = clamp((totalYaw * 1.45) + (pointerSmoothX - 0.5) * 0.45, -1.0, 1.0);
   const parY = clamp((totalPitch * 1.35) + (pointerSmoothY - 0.5) * 0.40, -1.0, 1.0);
 
-  let revealStage = 'VÂI';
+  let revealStage = 'DAR';
   cinemaSlots.forEach((slot) => {
     if (!slot) return;
     const chObj = CHAPTERS[slot.chIdx];
@@ -2997,7 +3069,7 @@ function renderAt(t) {
     const chL = localT / chDurL;
 
     if (slot.chIdx === chIdx) {
-      if (localT < 2.5) revealStage = 'VÂI ▸ inthlâr';
+      if (localT < 2.5) revealStage = 'DAR ▸ indar';
       else if (localT < 6.2) revealStage = 'INHER ▸ vir';
       else if (localT < 10.5) revealStage = 'SÎR ▸ rem';
       else revealStage = fxMode === 'hybrid' ? 'LIM ▸ hring' : `${FX_MODES[fxModeIdx].short.toUpperCase()} ▸ hring`;
@@ -3104,16 +3176,12 @@ function renderAt(t) {
   }
   el.codeStatus.textContent = `${revealStage} · hmel:${FX_MODES[fxModeIdx].short.toLowerCase()} · bung ${ch.roman} · ${pct}%`;
 
-  if (playing && soundEnabled && !isRenderMode) {
-    if (!useFallbackSynth && bgAudio && !bgAudio.paused && Number.isFinite(bgAudio.duration)) {
-      if (Math.abs(bgAudio.currentTime - wt) > 0.65) {
-        seekAudio(wt);
-      }
-    } else if (useFallbackSynth && audio) {
-      try {
-        audio.step(wt);
-      } catch (_) {}
-    }
+  // Background MP3 loops independently via bgAudio.loop = true so skipping chapters
+  // or timeline length mismatch (201.7s vs 300s) never stalls or silences audio.
+  if (playing && soundEnabled && !isRenderMode && useFallbackSynth && audio) {
+    try {
+      audio.step(wt);
+    } catch (_) {}
   }
 }
 
@@ -3133,7 +3201,14 @@ function tick(now) {
   const dt = Math.min(0.1, (now - lastPerf) / 1000);
   lastPerf = now;
   if (playing && !isRenderMode) {
-    currentTime = (currentTime + dt) % DURATION;
+    const nextT = currentTime + dt;
+    if (nextT >= DURATION) {
+      currentTime = nextT % DURATION;
+      restartAudio();
+      if (soundEnabled) tryUnlockAudio(false);
+    } else {
+      currentTime = nextT;
+    }
   }
   renderAt(currentTime);
   requestAnimationFrame(tick);
